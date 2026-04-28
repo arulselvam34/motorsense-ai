@@ -79,7 +79,7 @@ export const FeaturesBento = () => {
                   Process up to 100,000 events per second per node.
                 </p>
 
-                <div className="mt-6 bg-black rounded-lg p-4 font-mono text-sm text-gray-300 border border-white/5">
+                <div className="mt-6 bg-black rounded-lg p-4 font-mono text-xs sm:text-sm text-gray-300 border border-white/5 overflow-x-auto whitespace-pre-wrap sm:whitespace-nowrap">
                   <span className="text-green-400">POST</span> /api/v1/predict
                   <br />
                   <span className="text-gray-500">{'{'}</span>

@@ -6,7 +6,7 @@ import { Terminal } from "lucide-react";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-[#00f2ff]/30">
+    <main className="min-h-screen w-full overflow-x-hidden bg-black text-white selection:bg-[#00f2ff]/30">
       {/* Navigation */}
       <nav className="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-black/50 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">

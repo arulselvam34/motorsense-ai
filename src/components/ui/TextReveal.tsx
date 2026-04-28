@@ -43,7 +43,7 @@ export const TextReveal = ({ text, className, delay = 0 }: TextRevealProps) => {
 
   return (
     <motion.h1
-      className={cn("flex overflow-hidden", className)}
+      className={cn("flex flex-wrap justify-center overflow-hidden", className)}
       variants={container}
       initial="hidden"
       whileInView="visible"

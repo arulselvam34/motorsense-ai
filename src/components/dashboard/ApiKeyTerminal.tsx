@@ -47,20 +47,20 @@ export const ApiKeyTerminal = ({ userEmail }: { userEmail?: string }) => {
 
       {/* Terminal Body */}
       <div className="p-6 font-mono text-sm leading-relaxed">
-        <div className="text-gray-400 mb-4">
-          $ <span className="text-green-400">motorsense</span> auth status
+        <div className="text-gray-400 mb-4 overflow-x-auto break-all sm:break-normal">
+          <span className="whitespace-nowrap">$ <span className="text-green-400">motorsense</span> auth status</span>
           <br />
-          <span className="text-gray-500">Authenticated as: {userEmail || "developer@example.com"}</span>
+          <span className="text-gray-500 text-xs sm:text-sm">Authenticated as: {userEmail || "developer@example.com"}</span>
         </div>
 
         {!apiKey ? (
-          <div className="text-gray-400 mb-6">
-            $ <span className="text-green-400">motorsense</span> keys generate --env=production
+          <div className="text-gray-400 mb-6 overflow-x-auto">
+            <span className="whitespace-nowrap">$ <span className="text-green-400">motorsense</span> keys generate --env=production</span>
             <br />
             <button
               onClick={handleGenerate}
               disabled={isGenerating}
-              className="mt-4 px-4 py-2 bg-[#00f2ff]/10 text-[#00f2ff] border border-[#00f2ff]/30 rounded hover:bg-[#00f2ff]/20 transition-colors disabled:opacity-50 flex items-center"
+              className="mt-4 w-full sm:w-auto px-4 py-2 bg-[#00f2ff]/10 text-[#00f2ff] border border-[#00f2ff]/30 rounded hover:bg-[#00f2ff]/20 transition-colors disabled:opacity-50 flex items-center justify-center sm:justify-start"
             >
               {isGenerating ? "Generating..." : "Execute Command"}
             </button>
@@ -71,16 +71,18 @@ export const ApiKeyTerminal = ({ userEmail }: { userEmail?: string }) => {
             animate={{ opacity: 1, y: 0 }}
             className="text-gray-400"
           >
-            $ <span className="text-green-400">motorsense</span> keys show --live
-            <div className="mt-4 p-4 bg-black/50 border border-[#00f2ff]/20 rounded-lg flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <span className="text-[#00f2ff]">API_KEY</span>
-                <span className="text-gray-600">=</span>
-                <span className="text-white break-all">{apiKey}</span>
+            <div className="overflow-x-auto whitespace-nowrap mb-2">
+              $ <span className="text-green-400">motorsense</span> keys show --live
+            </div>
+            <div className="p-4 bg-black/50 border border-[#00f2ff]/20 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center space-y-1 sm:space-y-0 sm:space-x-3 w-full">
+                <span className="text-[#00f2ff] shrink-0 font-bold">API_KEY</span>
+                <span className="hidden sm:inline text-gray-600 shrink-0">=</span>
+                <span className="text-white break-all text-xs sm:text-sm">{apiKey}</span>
               </div>
               <button
                 onClick={copyToClipboard}
-                className="ml-4 p-2 text-gray-400 hover:text-white transition-colors hover:bg-white/5 rounded"
+                className="w-full sm:w-auto p-2 text-gray-400 hover:text-white transition-colors hover:bg-white/5 rounded border border-white/5 sm:border-none flex justify-center items-center"
                 title="Copy to clipboard"
               >
                 {isCopied ? (
